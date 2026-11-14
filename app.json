@@ -10,13 +10,35 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.adoptini.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECORD_AUDIO"
+      ]
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Adoptini utilise la caméra pour photographier l’animal.","microphonePermission":"Adoptini utilise le micro pour filmer vos reels."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationPermission": "Adoptini utilise votre position pour localiser l’animal."
+        }
+      ],
+      "expo-video"
+    ],
     "web": {
       "favicon": "./assets/favicon.png"
     }
