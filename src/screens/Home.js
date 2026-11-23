@@ -29,7 +29,7 @@ export default function Home({ navigation }) {
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Bounce amp={5}><View style={{ backgroundColor: '#fff', borderRadius: 28, padding: 3 }}><Image source={require('../../assets/logo.png')} style={{ width: 46, height: 46 }} /></View></Bounce>
           <View style={{ flex: 1 }}><Text style={{ fontSize: 26, fontWeight: '900', color: '#fff' }}>Adoptini</Text>
-            <Text style={{ color: '#E7F3DF', fontSize: 13 }}>Ensemble pour les animaux errants 🐾</Text></View>
+            <Text style={{ color: '#FFE3EC', fontSize: 13 }}>Ensemble pour les animaux errants 🐾</Text></View>
           <Pressable onPress={() => signOut(auth)} style={{ padding: 10 }}><Text style={{ color: '#fff', fontWeight: '800' }}>Quitter</Text></Pressable>
         </View>
       </LinearGradient>
@@ -43,12 +43,12 @@ export default function Home({ navigation }) {
         <View style={{ position: 'absolute', right: 14, bottom: 14 }}><Pulse><Btn kind="accent" icon="📸" title="Signaler" onPress={go('Report')} /></Pulse></View>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, padding: 12, paddingBottom: 12 + ins.bottom }}>
-        <Tile icon="📋" label="Suivis" tint="#DDEBD5" onPress={go('MyReports')} />
-        <Tile icon="🎬" label="Reels" tint="#FDE0CC" onPress={go('Reels')} />
-        <Tile icon="🏠" label="Adopter" tint="#DDEBD5" onPress={go('Adopt')} />
-        <Tile icon="🩺" label="Vétos" tint="#FDE0CC" onPress={go('Vets')} />
-        <Tile icon="🛍️" label="Boutiques" tint="#DDEBD5" onPress={go('Shop')} />
-        <Tile icon="💡" label="Conseils" tint="#FDE0CC" onPress={go('Tips')} />
+        <Tile icon="📋" label="Suivis" tint="#FFE0EA" onPress={go('MyReports')} />
+        <Tile icon="🎬" label="Reels" tint="#FDE3CF" onPress={go('Reels')} />
+        <Tile icon="🏠" label="Adopter" tint="#FFE0EA" onPress={go('Adopt')} />
+        <Tile icon="🩺" label="Vétos" tint="#FDE3CF" onPress={go('Vets')} />
+        <Tile icon="🛍️" label="Boutiques" tint="#FFE0EA" onPress={go('Shop')} />
+        <Tile icon="💡" label="Conseils" tint="#FDE3CF" onPress={go('Tips')} />
       </ScrollView>
     </View>);
 }

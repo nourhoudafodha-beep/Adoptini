@@ -47,7 +47,7 @@ export default function Reels({ navigation }) {
       {list.length === 0 && (<LinearGradient colors={[C.primary, C.leaf]} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 30 }}>
         <Bounce amp={16}><Text style={{ fontSize: 80 }}>🐶</Text></Bounce>
         <Text style={{ color: '#fff', fontSize: 20, fontWeight: '900', textAlign: 'center' }}>Aucun reel pour l’instant</Text>
-        <Text style={{ color: '#E7F3DF', fontSize: 16, textAlign: 'center' }}>Soyez le premier à filmer une histoire d’adoption ou de protection des animaux !</Text></LinearGradient>)}
+        <Text style={{ color: '#FFE3EC', fontSize: 16, textAlign: 'center' }}>Soyez le premier à filmer une histoire d’adoption ou de protection des animaux !</Text></LinearGradient>)}
       <Pressable onPress={() => navigation.goBack()} style={{ position: 'absolute', top: ins.top + 8, left: 14, backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: 22, paddingHorizontal: 16, paddingVertical: 10 }}>
         <Text style={{ color: '#fff', fontWeight: '900', fontSize: 16 }}>← Reels</Text></Pressable>
       <View style={{ position: 'absolute', bottom: ins.bottom + 18, alignSelf: 'center' }}><Pulse>

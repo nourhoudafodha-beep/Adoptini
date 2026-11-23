@@ -25,7 +25,7 @@ export default function Auth() {
   };
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
-      <LinearGradient colors={['#FFF8EE', '#FCE0C2', '#CFE3C8']} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={['#FFF5F8', '#FFE3EC', '#FDD9C6']} style={StyleSheet.absoluteFill} />
       <FloatingPaws />
       <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 70, gap: 12 }} keyboardShouldPersistTaps="handled">
         <Bounce amp={10}><Image source={require('../../assets/logo.png')} style={{ width: 150, height: 150, alignSelf: 'center' }} /></Bounce>

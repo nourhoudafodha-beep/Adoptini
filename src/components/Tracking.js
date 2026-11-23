@@ -18,11 +18,11 @@ export function Stepper({ status }) {
       {ORDER.map((s, i) => (
         <View key={s} style={{ flexDirection: 'row', flex: i < 3 ? 1 : 0 }}>
           <View style={{ width: 66, alignItems: 'center', gap: 4 }}>
-            <Animated.View style={{ width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: i <= step ? STATUS[s] : '#EFE5D6',
+            <Animated.View style={{ width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: i <= step ? STATUS[s] : '#F6E1E8',
               transform: [{ scale: i === step ? pulse.interpolate({ inputRange: [0, 1], outputRange: [1, 1.14] }) : 1 }] }}>
               <Text style={{ fontSize: 22 }}>{ICON[s]}</Text></Animated.View>
             <Text style={{ fontSize: 12, fontWeight: i === step ? '900' : '600', color: i <= step ? C.text : C.muted, textAlign: 'center' }}>{TXT[s]}</Text></View>
-          {i < 3 && <View style={{ flex: 1, height: 6, borderRadius: 3, marginTop: 20, marginHorizontal: -4, backgroundColor: i < step ? STATUS[ORDER[i + 1]] : '#EFE5D6' }} />}
+          {i < 3 && <View style={{ flex: 1, height: 6, borderRadius: 3, marginTop: 20, marginHorizontal: -4, backgroundColor: i < step ? STATUS[ORDER[i + 1]] : '#F6E1E8' }} />}
         </View>))}
     </View>);
 }
