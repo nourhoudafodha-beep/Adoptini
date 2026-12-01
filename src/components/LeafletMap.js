@@ -17,5 +17,5 @@ export default function LeafletMap({ center, reports, onPick }) {
     reports.map((r) => ({ id: r.id, lat: r.lat, lng: r.lng, color: STATUS[r.status] })))});true;`);
   useEffect(() => { push(); }, [reports]);
   return <WebView ref={ref} originWhitelist={['*']} source={{ html, baseUrl: 'https://adoptini.app' }}
-    onLoadEnd={push} onMessage={(e) => onPick(e.nativeEvent.data)} style={{ flex: 1 }} />;
+    onLoadEnd={push} onMessage={(e) => onPick(e.nativeEvent.data)} nestedScrollEnabled overScrollMode="never" style={{ flex: 1 }} />;
 }

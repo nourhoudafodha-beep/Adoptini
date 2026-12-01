@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 const loop = (v, ms, delay = 0) => Animated.loop(Animated.sequence([Animated.delay(delay),
   Animated.timing(v, { toValue: 1, duration: ms, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
   Animated.timing(v, { toValue: 0, duration: ms, easing: Easing.inOut(Easing.quad), useNativeDriver: true })]));
@@ -37,4 +37,13 @@ export function FloatingPaws() {
   return (<View pointerEvents="none" style={StyleSheet.absoluteFill}>
     {vs.map((v, i) => <Animated.Text key={i} style={{ position: 'absolute', left: `${X[i]}%`, bottom: -40, fontSize: 24 + (i % 3) * 8, opacity: 0.2,
       transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -900] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['0deg', i % 2 ? '40deg' : '-40deg'] }) }] }}>🐾</Animated.Text>)}</View>);
+}
+
+export function PetWalk() {
+  const { width } = useWindowDimensions();
+  const pets = ['🐕', '🐈', '🐇', '🐾'];
+  const vs = useRef(pets.map(() => new Animated.Value(0))).current;
+  useEffect(() => { vs.forEach((v, i) => Animated.loop(Animated.timing(v, { toValue: 1, duration: 9000 + i * 2500, delay: i * 900, easing: Easing.linear, useNativeDriver: true })).start()); }, []);
+  return (<View style={{ height: 60, overflow: 'hidden' }}>
+    {vs.map((v, i) => <Animated.Text key={i} style={{ position: 'absolute', bottom: 4, fontSize: 34, transform: [{ translateX: v.interpolate({ inputRange: [0, 1], outputRange: [-50, width + 10] }) }] }}>{pets[i]}</Animated.Text>)}</View>);
 }
