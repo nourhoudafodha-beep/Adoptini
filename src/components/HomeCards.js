@@ -32,7 +32,7 @@ export const VetCard = ({ v }) => (
     <Text numberOfLines={1} style={{ color: C.muted, fontSize: 13 }}>{v.city}</Text>
     <Btn icon="📞" title={v.phone.length === 3 ? 'Appeler ' + v.phone : 'Appeler'} onPress={() => Linking.openURL('tel:' + (v.phone.length === 3 ? v.phone : '+216' + v.phone))} />
   </View>);
-const thumb = (u) => (u && u.includes('/video/upload/') ? u.replace(/\.[a-z0-9]+$/i, '.jpg') : null);
+const thumb = (u) => (u && /^https:\/\/res\.cloudinary\.com\//.test(u) && u.includes('/video/upload/') ? u.replace(/\.[a-z0-9]+$/i, '.jpg') : null);
 export const ReelCard = ({ r, onPress }) => (
   <Pressable onPress={onPress} style={{ width: 140, height: 210, borderRadius: 22, overflow: 'hidden', backgroundColor: C.primary }}>
     <LinearGradient colors={[C.primary, C.accent]} style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 40 }}>🐾</Text></LinearGradient>

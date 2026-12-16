@@ -20,7 +20,7 @@ export default function Report({ navigation }) {
     if (!p.granted) return Alert.alert('Position refusée', 'Autorisez la localisation pour signaler un animal.');
     const l = await Location.getCurrentPositionAsync({}); setPos([l.coords.latitude, l.coords.longitude]); })(); }, []);
   const pick = async (camera) => {
-    const perm = camera ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const perm = camera ? await ImagePicker.requestCameraPermissionsAsync() : { granted: true }; // la galerie passe par le sélecteur système, sans permission
     if (!perm.granted) return Alert.alert('Accès refusé', 'Autorisez l’accès pour ajouter une photo.');
     const r = await (camera ? ImagePicker.launchCameraAsync : ImagePicker.launchImageLibraryAsync)({ quality: 0.7 });
     if (r.canceled) return;
@@ -50,7 +50,7 @@ export default function Report({ navigation }) {
       </View>
       <Text style={h}>2. État de l’animal</Text>
       {STATES.map((s) => <Btn key={s} kind={state === s ? 'primary' : 'ghost'} title={s} onPress={() => setState(s)} />)}
-      <TextInput placeholder="Précisions (facultatif)" multiline value={desc} onChangeText={setDesc}
+      <TextInput placeholder="Précisions (facultatif)" multiline maxLength={500} value={desc} onChangeText={setDesc}
         style={{ backgroundColor: '#fff', borderWidth: 1.5, borderColor: C.border, borderRadius: 14, padding: 14, fontSize: 16, minHeight: 80 }} />
       <Text style={h}>3. Envoyer</Text>
       <Text style={{ color: C.muted, fontSize: 15 }}>{pos ? 'Position GPS détectée. Seul le lieu de l’animal sera visible, jamais votre contact.' : 'Recherche de votre position…'}</Text>

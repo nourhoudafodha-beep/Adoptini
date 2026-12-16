@@ -1,0 +1,8 @@
+
+# Secrets et clés (ne jamais envoyer sur GitHub)
+.env
+.env.*
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist

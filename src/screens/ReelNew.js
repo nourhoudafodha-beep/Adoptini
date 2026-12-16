@@ -28,7 +28,7 @@ export default function ReelNew({ route, navigation }) {
   return (
     <ScrollView style={{ backgroundColor: C.bg }} contentContainerStyle={{ padding: 16, gap: 12 }} keyboardShouldPersistTaps="handled">
       <VideoView player={player} contentFit="cover" nativeControls style={{ height: 420, borderRadius: 24, backgroundColor: '#000' }} />
-      <TextInput value={caption} onChangeText={setCaption} multiline placeholder="Racontez l’histoire : adoption, sauvetage, conseil… #adoptini"
+      <TextInput value={caption} onChangeText={setCaption} multiline maxLength={300} placeholder="Racontez l’histoire : adoption, sauvetage, conseil… #adoptini"
         style={{ backgroundColor: '#fff', borderWidth: 1.5, borderColor: C.border, borderRadius: 16, padding: 14, fontSize: 16, minHeight: 80 }} />
       {!ok && <Text style={{ color: '#B3361B' }}>L’envoi est désactivé : remplissez src/config.js (compte gratuit Cloudinary).</Text>}
       <Btn kind="accent" icon="🚀" title={busy ? 'Publication…' : 'Publier le reel'} disabled={!ok || busy} onPress={publish} />

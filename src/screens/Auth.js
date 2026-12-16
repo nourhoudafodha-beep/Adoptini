@@ -15,6 +15,9 @@ export default function Auth() {
   const set = (k) => (v) => setF({ ...f, [k]: v });
   const go = async () => {
     setErr('');
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) return setErr('Adresse e-mail invalide.');
+    if (signup && f.pw.length < 8) return setErr('Mot de passe : 8 caractères minimum.');
+    if (signup && f.phone.trim() && !/^[0-9+ ]{8,15}$/.test(f.phone.trim())) return setErr('Numéro de téléphone invalide.');
     try {
       if (signup) {
         const { user } = await createUserWithEmailAndPassword(auth, f.email.trim(), f.pw);
@@ -32,10 +35,10 @@ export default function Auth() {
         <Text style={{ fontSize: 34, fontWeight: '900', color: C.primary, textAlign: 'center' }}>Adoptini</Text>
         <Text style={{ fontSize: 16, color: C.muted, textAlign: 'center', marginBottom: 8 }}>Signalez, soignez et faites adopter les animaux errants.</Text>
         <PetRow />
-        {signup && <TextInput style={input} placeholder="Votre prénom" value={f.name} onChangeText={set('name')} />}
-        {signup && <TextInput style={input} placeholder="Téléphone (visible seulement si vous prenez en charge)" keyboardType="phone-pad" value={f.phone} onChangeText={set('phone')} />}
-        <TextInput style={input} placeholder="E-mail" autoCapitalize="none" keyboardType="email-address" value={f.email} onChangeText={set('email')} />
-        <TextInput style={input} placeholder="Mot de passe" secureTextEntry value={f.pw} onChangeText={set('pw')} />
+        {signup && <TextInput style={input} placeholder="Votre prénom" maxLength={40} value={f.name} onChangeText={set('name')} />}
+        {signup && <TextInput style={input} placeholder="Téléphone (visible seulement si vous prenez en charge)" keyboardType="phone-pad" maxLength={15} value={f.phone} onChangeText={set('phone')} />}
+        <TextInput style={input} placeholder="E-mail" autoCapitalize="none" keyboardType="email-address" maxLength={80} value={f.email} onChangeText={set('email')} />
+        <TextInput style={input} placeholder="Mot de passe" secureTextEntry maxLength={64} autoCapitalize="none" value={f.pw} onChangeText={set('pw')} />
         {!!err && <Text style={{ color: '#B3361B', fontSize: 15 }}>{err}</Text>}
         <Btn title={signup ? 'Créer mon compte' : 'Se connecter'} onPress={go} />
         <Btn kind="ghost" title={signup ? 'J’ai déjà un compte' : 'Créer un compte'} onPress={() => setSignup(!signup)} />

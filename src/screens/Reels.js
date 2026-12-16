@@ -8,21 +8,22 @@ import { auth, db } from '../firebase';
 import { C } from '../theme';
 import { Btn } from '../ui';
 import { Bounce, Pulse } from '../components/Cute';
+const okUrl = (u) => /^https:\/\/res\.cloudinary\.com\//.test(u || '');
 function Reel({ r, active, h }) {
-  const player = useVideoPlayer(r.videoUrl || null, (p) => { p.loop = true; });
+  const player = useVideoPlayer(okUrl(r.videoUrl) ? r.videoUrl : null, (p) => { p.loop = true; });
   const me = auth.currentUser.uid, liked = (r.likes || []).includes(me), mine = r.authorId === me;
   const [paused, setPaused] = useState(false);
-  useEffect(() => { if (!r.videoUrl) return; if (active && !paused) player.play(); else player.pause(); }, [active, paused]);
+  useEffect(() => { if (!okUrl(r.videoUrl)) return; if (active && !paused) player.play(); else player.pause(); }, [active, paused]);
   const like = () => updateDoc(doc(db, 'reels', r.id), { likes: liked ? arrayRemove(me) : arrayUnion(me) }).catch(() => {});
   const del = () => Alert.alert('Supprimer', 'Supprimer ce reel ?', [{ text: 'Annuler' }, { text: 'Supprimer', style: 'destructive', onPress: () => deleteDoc(doc(db, 'reels', r.id)) }]);
   const side = { alignItems: 'center', gap: 2 };
   return (
     <View style={{ height: h, backgroundColor: '#111' }}>
-      {r.videoUrl ? (<Pressable style={{ flex: 1 }} onPress={() => setPaused(!paused)}>
+      {okUrl(r.videoUrl) ? (<Pressable style={{ flex: 1 }} onPress={() => setPaused(!paused)}>
         <VideoView player={player} contentFit="cover" nativeControls={false} style={{ flex: 1 }} />
         {paused && <View style={{ position: 'absolute', top: '45%', alignSelf: 'center' }}><Text style={{ fontSize: 70, color: '#fff' }}>▶</Text></View>}</Pressable>)
         : (<LinearGradient colors={[C.primary, C.accent]} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 }}><Text style={{ fontSize: 72 }}>🐾</Text>
-          <Btn title="Voir la vidéo" onPress={() => Linking.openURL(r.link)} /></LinearGradient>)}
+          <Btn title="Voir la vidéo" onPress={() => /^https:\/\//.test(r.link || '') && Linking.openURL(r.link)} /></LinearGradient>)}
       <LinearGradient pointerEvents="none" colors={['transparent', 'rgba(0,0,0,0.8)']} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 16, paddingBottom: 110, paddingRight: 90 }}>
         <Text style={{ color: '#fff', fontSize: 17, fontWeight: '900' }}>@{r.authorName}</Text>
         {!!r.caption && <Text style={{ color: '#fff', fontSize: 15, marginTop: 4 }}>{r.caption}</Text>}</LinearGradient>

@@ -16,6 +16,6 @@ export default function LeafletMap({ center, reports, onPick }) {
   const push = () => ref.current?.injectJavaScript(`setMarkers(${JSON.stringify(
     reports.map((r) => ({ id: r.id, lat: r.lat, lng: r.lng, color: STATUS[r.status] })))});true;`);
   useEffect(() => { push(); }, [reports]);
-  return <WebView ref={ref} originWhitelist={['*']} source={{ html, baseUrl: 'https://adoptini.app' }}
+  return <WebView ref={ref} originWhitelist={['https://*', 'about:*']} onShouldStartLoadWithRequest={(q) => q.url === 'about:blank' || q.url.startsWith('https://adoptini.app')} allowFileAccess={false} mixedContentMode="never" setSupportMultipleWindows={false} source={{ html, baseUrl: 'https://adoptini.app' }}
     onLoadEnd={push} onMessage={(e) => onPick(e.nativeEvent.data)} nestedScrollEnabled overScrollMode="never" style={{ flex: 1 }} />;
 }

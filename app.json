@@ -15,20 +15,35 @@
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "allowBackup": false,
+        "blockedPermissions": [
+          "android.permission.READ_EXTERNAL_STORAGE",
+          "android.permission.WRITE_EXTERNAL_STORAGE",
+          "android.permission.SYSTEM_ALERT_WINDOW"
+        ]
       },
       "permissions": [
-        "CAMERA",
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION",
-        "RECORD_AUDIO"
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Adoptini utilise la caméra pour photographier l’animal.","microphonePermission":"Adoptini utilise le micro pour filmer vos reels."
+          "cameraPermission": "Adoptini utilise la caméra pour photographier l’animal.",
+          "microphonePermission": "Adoptini utilise le micro pour filmer vos reels."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": false
+          }
         }
       ],
       [
@@ -37,10 +52,16 @@
           "locationPermission": "Adoptini utilise votre position pour localiser l’animal."
         }
       ],
-      "expo-video"
+      "expo-video",
+      "expo-secure-store"
     ],
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "55306c26-84da-4ddd-9fc0-36880f1c6ff9"
+      }
     }
   }
 }

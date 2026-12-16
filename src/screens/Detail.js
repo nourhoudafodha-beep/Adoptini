@@ -57,11 +57,11 @@ export default function Detail({ route, navigation }) {
       <Text style={h2}>Historique du suivi</Text>
       <Timeline items={hist} />
       {(mine || author) && (<View style={{ gap: 8 }}>
-        <TextInput style={field} placeholder="Ajouter une note (ex. vacciné, mangé, visite chez le véto…)" value={note} onChangeText={setNote} />
+        <TextInput style={field} placeholder="Ajouter une note (ex. vacciné, mangé, visite chez le véto…)" value={note} maxLength={200} onChangeText={setNote} />
         <Btn kind="ghost" icon="📝" title="Ajouter à l’historique" onPress={addNote} />
         {r.status !== 'adopté' && <>
-          <TextInput style={field} placeholder="Santé (vacciné, stérilisé, blessures…)" value={health} onChangeText={setHealth} />
-          <TextInput style={field} placeholder="Caractère (doux, craintif, bon avec les enfants…)" value={chara} onChangeText={setChara} />
+          <TextInput style={field} placeholder="Santé (vacciné, stérilisé, blessures…)" value={health} maxLength={300} onChangeText={setHealth} />
+          <TextInput style={field} placeholder="Caractère (doux, craintif, bon avec les enfants…)" value={chara} maxLength={300} onChangeText={setChara} />
           <Btn kind="ghost" title="Enregistrer la fiche" onPress={() => run({ health: health.trim(), character: chara.trim() })} /></>}</View>)}
       {r.status !== 'adopté' && <Btn kind="ghost" icon="🩺" title="Trouver un vétérinaire" onPress={() => navigation.navigate('Vets')} />}
       {author ? <Btn kind="ghost" title="Supprimer mon signalement" onPress={del} /> : <Btn kind="ghost" title="Signaler un abus" onPress={abuse} />}
