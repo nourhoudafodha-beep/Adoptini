@@ -25,15 +25,13 @@
 1. [Le problème](#le-problème)
 2. [Fonctionnalités](#fonctionnalités)
 3. [Pile technique](#pile-technique)
-4. [Installation](#installation)
-5. [Configuration](#configuration)
-6. [Lancer l'application](#lancer-lapplication)
-7. [Générer l'APK Android](#générer-lapk-android)
-8. [Structure du projet](#structure-du-projet)
-9. [Modèle de données et sécurité](#modèle-de-données-et-sécurité)
-10. [Limites connues et suite](#limites-connues-et-suite)
-11. [Équipe](#équipe)
-12. [Sources et crédits](#sources-et-crédits)
+4. [Backend : installation et exécution](#backend--installation-et-exécution)
+5. [Frontend : installation et exécution](#frontend--installation-et-exécution)
+6. [Structure du projet](#structure-du-projet)
+7. [Modèle de données et sécurité](#modèle-de-données-et-sécurité)
+8. [Limites connues et suite](#limites-connues-et-suite)
+9. [Équipe](#équipe)
+10. [Sources et crédits](#sources-et-crédits)
 
 ---
 
@@ -86,9 +84,44 @@ Choix de conception :
 - Les vidéos ne tiennent pas dans Firestore : elles sont envoyées sur Cloudinary, seul le lien est enregistré.
 - Aucun serveur à écrire ni à héberger.
 
-## Installation
+## Backend : installation et exécution
 
-### Prérequis
+Le backend d'Adoptini n'est pas un serveur à lancer : c'est un projet **Firebase** (Authentication + Cloud Firestore) qui tourne dans le cloud, plus **Cloudinary** pour les vidéos. On le configure une fois, puis il fonctionne en permanence. Les fichiers à remplir (`src/firebase.js`, `src/config.js`) sont dans le projet cloné : voir [Frontend, étape 2](#2-cloner-et-installer).
+
+Prérequis : un compte Google.
+
+### 1. Firebase (comptes et base de données)
+
+1. Créez un projet sur [console.firebase.google.com](https://console.firebase.google.com).
+2. Ajoutez une application **Web** (icône `</>`) et copiez `firebaseConfig` dans `src/firebase.js`.
+3. **Authentication** : activez la méthode « E-mail / mot de passe ».
+4. **Firestore Database** : créez la base, puis, dans l'onglet **Règles**, collez le contenu de [`firestore.rules`](./firestore.rules) et cliquez sur **Publier**.
+
+> `firebaseConfig` n'est pas un secret : la protection des données repose sur les règles Firestore.
+
+### 2. Reels avec Cloudinary (facultatif)
+
+1. Créez un compte gratuit sur [cloudinary.com](https://cloudinary.com).
+2. Dans *Settings > Upload*, ajoutez un **upload preset** en mode **Unsigned**.
+3. Renseignez `cloud` et `preset` dans `src/config.js`.
+
+Tant que `cloud` et `preset` sont vides dans `src/config.js`, la publication de reels reste désactivée : les utilisateurs peuvent seulement partager un lien TikTok, Instagram ou YouTube. Le reste de l'application fonctionne normalement.
+
+### 3. Données à compléter
+
+- `src/data/vets.js` : annuaire des vétérinaires (à vérifier par téléphone).
+- `src/data/stores.js` et `src/data/products.js` : boutiques et produits en ligne (prix indicatifs).
+- Collection Firestore `products` : produits ajoutés depuis la console Firebase, avec les champs `name` (texte), `price` (nombre), `category` (`"chien"`, `"chat"` ou `"autre"`), `store` (texte) et `url` (lien du produit).
+
+### 4. Exécution
+
+Il n'y a rien à démarrer : dès que les règles sont publiées, l'application peut créer des comptes et lire ou écrire des données. Les signalements apparaissent dans la console Firebase, sous *Firestore Database > Données*. Après toute modification de [`firestore.rules`](./firestore.rules), republiez les règles dans l'onglet **Règles**.
+
+## Frontend : installation et exécution
+
+Le frontend est l'application mobile React Native + Expo. Configurez d'abord le backend (section précédente) : sans `firebaseConfig`, la connexion échoue.
+
+### 1. Prérequis
 
 | Outil | Version |
 |---|---|
@@ -103,7 +136,7 @@ Sous Windows, si PowerShell bloque `npx`, exécutez une fois :
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 ```
 
-### Cloner et installer
+### 2. Cloner et installer
 
 ```bash
 git clone https://github.com/nourhoudafodha-beep/Adoptini.git
@@ -118,32 +151,7 @@ npm install @react-navigation/native @react-navigation/native-stack
 npx expo install react-native-screens react-native-safe-area-context expo-image-picker expo-image-manipulator expo-location expo-camera expo-video expo-linear-gradient react-native-webview firebase @react-native-async-storage/async-storage
 ```
 
-## Configuration
-
-### 1. Firebase
-
-1. Créez un projet sur [console.firebase.google.com](https://console.firebase.google.com).
-2. Ajoutez une application **Web** (icône `</>`) et copiez `firebaseConfig` dans `src/firebase.js`.
-3. **Authentication** : activez la méthode « E-mail / mot de passe ».
-4. **Firestore Database** : créez la base, puis, dans l'onglet **Règles**, collez le contenu de [`firestore.rules`](./firestore.rules) et cliquez sur **Publier**.
-
-> `firebaseConfig` n'est pas un secret : la protection des données repose sur les règles Firestore.
-
-### 2. Reels (facultatif, pour publier des vidéos)
-
-1. Créez un compte gratuit sur [cloudinary.com](https://cloudinary.com).
-2. Dans *Settings > Upload*, ajoutez un **upload preset** en mode **Unsigned**.
-3. Renseignez `cloud` et `preset` dans `src/config.js`.
-
-Sans cette configuration, l'application fonctionne : seule la publication de vidéos est désactivée.
-
-### 3. Contenus à compléter
-
-- `src/data/vets.js` : annuaire des vétérinaires (à vérifier par téléphone).
-- `src/data/stores.js` et `src/data/products.js` : boutiques et produits en ligne (prix indicatifs).
-- Collection Firestore `products` : produits ajoutés depuis la console (`name`, `price`, `category`, `store`, `url`).
-
-## Lancer l'application
+### 3. Lancer avec Expo Go
 
 ```bash
 npx expo start
@@ -157,7 +165,7 @@ npx expo start --tunnel
 
 Après un changement de configuration, videz le cache : `npx expo start -c`.
 
-## Générer l'APK Android
+### 4. Générer l'APK Android
 
 ```bash
 npm install -g eas-cli
@@ -173,10 +181,12 @@ EAS fournit un lien pour télécharger l'APK et l'installer sur un téléphone A
 Adoptini/
 ├── App.js                  Navigation (connecté / non connecté)
 ├── app.json, eas.json      Configuration Expo et build Android
-├── firestore.rules         Règles de sécurité Firestore
+├── firestore.rules         Règles de sécurité Firestore (backend)
+├── SECURITE.md             Analyse de sécurité de l'APK (MobSF) et corrections
 ├── assets/                 Logo et icône
 └── src/
     ├── firebase.js         Auth + Firestore
+    ├── secureStorage.js    Session Firebase chiffrée sur le téléphone
     ├── config.js           Réglages Cloudinary
     ├── theme.js, ui.js     Palette du logo, boutons et badges animés
     ├── useReports.js       Signalements en temps réel
