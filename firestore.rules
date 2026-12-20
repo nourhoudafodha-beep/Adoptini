@@ -1,18 +1,52 @@
 rules_version = '2';
 service cloud.firestore { match /databases/{db}/documents {
+  function signed() { return request.auth != null; }
+  function only(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+  function str(v, max) { return v is string && v.size() <= max; }
+  function myPhone() {
+    let p = /databases/$(db)/documents/users/$(request.auth.uid);
+    return exists(p) ? get(p).data.get('phone', '') : '';
+  }
+  function reportOk() {
+    let d = request.resource.data;
+    return d.status in ['signalé', 'pris en charge', 'soigné', 'adopté']
+      && str(d.get('description', ''), 500) && str(d.get('health', ''), 300) && str(d.get('character', ''), 300)
+      && str(d.get('handlerName', ''), 60) && str(d.get('handlerContact', ''), 20) && d.history.size() <= 300;
+  }
   match /reports/{id} {
-    allow read: if request.auth != null;
-    allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid && request.resource.data.status == 'signalé';
-    allow update: if request.auth != null && (resource.data.authorId == request.auth.uid ||
-      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','handlerId','handlerName','handlerContact','health','character']));
-    allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    allow read: if signed();
+    allow create: if signed() && request.resource.data.keys().hasOnly(['authorId','photo','lat','lng','state','status','description','history','createdAt'])
+      && request.resource.data.authorId == request.auth.uid && request.resource.data.status == 'signalé'
+      && request.resource.data.state in ['blessé', 'abandonné', 'à adopter']
+      && request.resource.data.photo is string && request.resource.data.photo.size() < 900000
+      && request.resource.data.lat is number && request.resource.data.lat >= -90 && request.resource.data.lat <= 90
+      && request.resource.data.lng is number && request.resource.data.lng >= -180 && request.resource.data.lng <= 180
+      && str(request.resource.data.description, 500) && request.resource.data.history.size() == 1
+      && request.resource.data.createdAt == request.time;
+    allow update: if signed() && reportOk() && (
+      (resource.data.authorId == request.auth.uid && only(['description','state','status','handlerId','handlerName','handlerContact','history','health','character']))
+      || (resource.data.get('handlerId', '') == request.auth.uid && only(['status','handlerId','handlerName','handlerContact','history','health','character']))
+      || (resource.data.status == 'signalé' && request.resource.data.status == 'pris en charge' && request.resource.data.handlerId == request.auth.uid
+          && request.resource.data.handlerContact == myPhone() && only(['status','handlerId','handlerName','handlerContact','history'])));
+    allow delete: if signed() && resource.data.authorId == request.auth.uid;
   }
   match /reels/{id} {
-    allow read: if request.auth != null;
-    allow create: if request.auth != null && request.resource.data.authorId == request.auth.uid;
-    allow delete: if request.auth != null && resource.data.authorId == request.auth.uid;
+    allow read: if signed();
+    allow create: if signed() && request.resource.data.keys().hasOnly(['authorId','authorName','caption','videoUrl','likes','createdAt'])
+      && request.resource.data.authorId == request.auth.uid && str(request.resource.data.caption, 300) && str(request.resource.data.authorName, 60)
+      && request.resource.data.videoUrl.matches('https://res\\.cloudinary\\.com/.*') && request.resource.data.likes.size() == 0
+      && request.resource.data.createdAt == request.time;
+    allow update: if signed() && only(['likes']) && request.resource.data.likes is list
+      && request.resource.data.likes.toSet().difference(resource.data.get('likes', []).toSet())
+           .union(resource.data.get('likes', []).toSet().difference(request.resource.data.likes.toSet())).hasOnly([request.auth.uid]);
+    allow delete: if signed() && resource.data.authorId == request.auth.uid;
   }
-  match /products/{id} { allow read: if request.auth != null; allow write: if false; }
-  match /abuses/{id} { allow create: if request.auth != null && request.resource.data.reporterId == request.auth.uid; }
-  match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+  match /products/{id} { allow read: if signed(); allow write: if false; }
+  match /abuses/{id} { allow create: if signed() && request.resource.data.keys().hasOnly(['reportId','reporterId','createdAt'])
+    && request.resource.data.reporterId == request.auth.uid && request.resource.data.reportId is string; }
+  match /users/{uid} {
+    allow read: if signed() && request.auth.uid == uid;
+    allow create, update: if signed() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['phone']) && str(request.resource.data.phone, 20);
+    allow delete: if false;
+  }
 }}
